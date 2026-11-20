@@ -58,7 +58,7 @@ class ModelManager implements FreeUpMemoryInterface
         ?callable $onBeforeCommit,
         ?callable $onAfterCommit,
         ?callable $onCommitException,
-        RetryPolicy $retryPolicy = null,
+        ?RetryPolicy $retryPolicy = null,
     )
     {
         $this->configManager = $configManager;
@@ -73,10 +73,10 @@ class ModelManager implements FreeUpMemoryInterface
     public static function construct(
         ConfigManager $configManager,
         LockerInterface $locker,
-        callable $onBeforeCommit = null,
-        callable $onAfterCommit = null,
-        callable $onCommitException = null,
-        RetryPolicy $retryPolicy = null,
+        ?callable $onBeforeCommit = null,
+        ?callable $onAfterCommit = null,
+        ?callable $onCommitException = null,
+        ?RetryPolicy $retryPolicy = null,
     ): self
     {
         static::$instance = new self(
@@ -187,7 +187,7 @@ class ModelManager implements FreeUpMemoryInterface
      * @throws InvalidArgumentException
      * @throws UnknownModelException
      */
-    public function findByAnyTypeId(ModelInterface|Reference|Id|string|int $argument, string $modelAliasOrClass = null): ?ModelInterface
+    public function findByAnyTypeId(ModelInterface|Reference|Id|string|int $argument, ?string $modelAliasOrClass = null): ?ModelInterface
     {
         if ($argument instanceof ModelInterface) {
             return $argument;
@@ -259,7 +259,7 @@ class ModelManager implements FreeUpMemoryInterface
      * @throws UnassignedIdException
      * @throws SerializerException
      */
-    public function commit(Transaction $transaction, Lock $lock = null): void
+    public function commit(Transaction $transaction, ?Lock $lock = null): void
     {
         //Assigns real ids
         foreach ($transaction->getPersisted() as $model) {

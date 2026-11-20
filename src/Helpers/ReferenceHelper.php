@@ -19,7 +19,7 @@ class ReferenceHelper
      * @param bool $unique
      * @return Reference[]
      */
-    public static function toMany(array $models, array $classes = null, bool $unique = true): array
+    public static function toMany(array $models, ?array $classes = null, bool $unique = true): array
     {
         if (!empty($classes)) {
             $models = array_filter($models, function (ModelInterface $model) use ($classes) {

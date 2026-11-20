@@ -45,7 +45,7 @@ abstract class Repository
      * @return ModelInterface|null
      * @throws Exception
      */
-    public function findById($id, Exception $notFoundException = null): ?ModelInterface
+    public function findById($id, ?Exception $notFoundException = null): ?ModelInterface
     {
         $scalarId = IdHelper::scalarizeOne($id);
         $registered = $this->getRegisteredByIds($scalarId);

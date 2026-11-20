@@ -28,7 +28,7 @@ class TestReplicator implements ReplicatorInterface
      */
     private array $secondaries;
 
-    public function __construct(StorageInterface $primary = null, array $secondaries = [])
+    public function __construct(?StorageInterface $primary = null, array $secondaries = [])
     {
         $this->primary = $primary;
         $this->secondaries = $secondaries;

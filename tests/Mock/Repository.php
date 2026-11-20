@@ -33,7 +33,7 @@ abstract class Repository extends \DiBify\DiBify\Repository\Repository
     /**
      * @inheritDoc
      */
-    public function findById($id, Exception $notFoundException = null): ?ModelInterface
+    public function findById($id, ?Exception $notFoundException = null): ?ModelInterface
     {
         $model = $this->models[(string) $id] ?? null;
         if (is_null($model) && $notFoundException) {

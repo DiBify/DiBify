@@ -103,7 +103,6 @@ class ReflectionHelper
         if (!isset(self::$reflectionProperties[$key])) {
             self::$reflectionProperties[$key] = new ReflectionProperty($className, $property);
         }
-        self::$reflectionProperties[$key]->setAccessible(true);
         return self::$reflectionProperties[$key];
     }
 

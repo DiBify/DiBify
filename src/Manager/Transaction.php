@@ -89,7 +89,7 @@ class Transaction
         return $this->filter($this->persisted, ...$modelClasses);
     }
 
-    public function getPersistedOne(string $modelClass = null): ?ModelInterface
+    public function getPersistedOne(?string $modelClass = null): ?ModelInterface
     {
         $persisted = $this->getPersisted($modelClass);
         $first = array_key_first($persisted);
@@ -146,7 +146,7 @@ class Transaction
         return $this->filter($this->deleted, ...$modelClasses);
     }
 
-    public function getDeletedOne(string $modelClass = null): ?ModelInterface
+    public function getDeletedOne(?string $modelClass = null): ?ModelInterface
     {
         $persisted = $this->getDeleted($modelClass);
         $first = array_key_first($persisted);

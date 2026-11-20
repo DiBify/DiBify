@@ -17,7 +17,7 @@ class Id implements JsonSerializable
 
     private ?string $value = null;
 
-    public function __construct(string $value = null)
+    public function __construct(?string $value = null)
     {
         if (is_null($value) === false) {
             $this->assign($value);

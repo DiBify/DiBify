@@ -17,8 +17,8 @@ class RetryPolicy
     private $beforeRetryCallable;
 
     public function __construct(
-        callable   $isRetryRequiredCallable = null,
-        callable   $beforeRetryCallable = null,
+        ?callable   $isRetryRequiredCallable = null,
+        ?callable   $beforeRetryCallable = null,
         public int $retries = 2,
         public int $delay = 500000,
     )

@@ -115,7 +115,6 @@ class DeepIdentityMapper implements MapperInterface
                 $reflectionProperties = $reflection->getProperties($this->reflectionProperties);
                 foreach ($reflectionProperties as $reflectionProperty) {
                     if (isset($data['data'][$reflectionProperty->getName()])) {
-                        $reflectionProperty->setAccessible(true);
                         $value = $data['data'][$reflectionProperty->getName()];
                         $reflectionProperty->setValue($object, $this->deserializeRecursive($value));
                     }
@@ -173,7 +172,6 @@ class DeepIdentityMapper implements MapperInterface
 
             $reflectionProperties = $reflection->getProperties($this->reflectionProperties);
             foreach ($reflectionProperties as $reflectionProperty) {
-                $reflectionProperty->setAccessible(true);
                 $value = $reflectionProperty->getValue($something);
                 $data['data'][$reflectionProperty->getName()] = $this->serializeRecursive($value);
             }
