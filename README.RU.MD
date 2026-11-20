@@ -55,11 +55,11 @@ DiBify разделяет ответственность между нескол
 │                     Transaction                         │  Группирует изменения
 │  (persisted, deleted, metadata, events)                 │  для атомарного коммита
 ├──────────────┬──────────────────────────────────────────┤
-│  Repository  │  Mapper         │  Locker               │
+│  Repository  │  Mapper         │  Locker                │
 │  (Identity   │  (serialize/    │  (lock/unlock/         │
 │   Map,       │   deserialize)  │   passLock/            │
 │   CRUD)      │                 │   waitForLock)         │
-├──────────────┴─────────────────┴───────────────────────┤
+├──────────────┴─────────────────┴────────────────────────┤
 │                     Replicator                          │  Координирует запись
 │  (primary + secondaries)                                │  в несколько хранилищ
 ├─────────────────────────────────────────────────────────┤

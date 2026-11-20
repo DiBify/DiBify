@@ -55,11 +55,11 @@ DiBify separates concerns across multiple layers:
 │                     Transaction                         │  Groups changes for
 │  (persisted, deleted, metadata, events)                 │  atomic commit
 ├──────────────┬──────────────────────────────────────────┤
-│  Repository  │  Mapper         │  Locker               │
+│  Repository  │  Mapper         │  Locker                │
 │  (Identity   │  (serialize/    │  (lock/unlock/         │
 │   Map,       │   deserialize)  │   passLock/            │
 │   CRUD)      │                 │   waitForLock)         │
-├──────────────┴─────────────────┴───────────────────────┤
+├──────────────┴─────────────────┴────────────────────────┤
 │                     Replicator                          │  Coordinates writes
 │  (primary + secondaries)                                │  to multiple storages
 ├─────────────────────────────────────────────────────────┤
