@@ -12,6 +12,7 @@ use DiBify\DiBify\Exceptions\ReferenceDataException;
 use DiBify\DiBify\Id\Id;
 use DiBify\DiBify\Manager\ModelManager;
 use JsonSerializable;
+use Throwable;
 
 final class Reference implements JsonSerializable
 {
@@ -54,7 +55,7 @@ final class Reference implements JsonSerializable
         return $this->getModelAlias() === $model::getModelAlias() && $this->id->isEqual($model);
     }
 
-    public function getModel(): ModelInterface
+    public function getModel(?Throwable $notFoundException = null): ModelInterface
     {
         if ($this->model) {
             return $this->model;
@@ -73,6 +74,10 @@ final class Reference implements JsonSerializable
         }
 
         self::$preload = [];
+
+        if ($notFoundException && $this->model === null) {
+            throw $notFoundException;
+        }
 
         return $this->model;
     }
